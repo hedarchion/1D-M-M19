@@ -2,141 +2,187 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fill in the Blanks — Connectors (A2)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Connectors — Fill in the Blanks (A2)</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
-.slide { display: none; width: 100%; max-width: 640px; padding: 40px 32px; margin: 20px; }
-.slide.active { display: block; }
-h2 { font-size: 20px; color: #888; margin-bottom: 8px; font-weight: 500; }
-.question { font-size: 22px; line-height: 1.7; margin-bottom: 28px; }
-.blank { display: inline-block; border-bottom: 2px dashed #333; min-width: 100px; text-align: center; padding: 0 4px; color: transparent; transition: color 0.2s; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f5f5f5;
+}
+.slide {
+  display: none;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: 5vmin;
+  overflow-y: auto;
+}
+.slide.active { display: flex; flex-direction: column; justify-content: center; }
+h2 { font-size: clamp(12px, 3vmin, 18px); color: #888; font-weight: 500; margin-bottom: 2vmin; }
+.question { font-size: clamp(18px, 5.5vmin, 32px); line-height: 1.8; margin-bottom: 3vmin; }
+.blank {
+  display: inline-block;
+  border-bottom: 0.3vmin dashed #333;
+  min-width: 20vmin;
+  text-align: center;
+  padding: 0 1vmin;
+  color: transparent;
+  transition: color 0.2s;
+}
 .blank.revealed { color: #d32f2f; border-bottom-color: #d32f2f; }
-.btn { display: inline-block; padding: 10px 24px; font-size: 15px; border: none; border-radius: 6px; cursor: pointer; background: #e0e0e0; margin-right: 8px; margin-bottom: 8px; }
-.btn-primary { background: #1976d2; color: #fff; }
-.btn-primary:hover { background: #1565c0; }
-.btn-nav { background: transparent; color: #1976d2; font-size: 15px; padding: 10px 16px; }
-.btn-nav:disabled { color: #bbb; cursor: default; }
-.nav { margin-top: 32px; display: flex; gap: 8px; align-items: center; }
-.counter { font-size: 13px; color: #999; margin-left: auto; }
+.buttons { display: flex; gap: 2vmin; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2vmin 4vmin; font-size: clamp(14px, 4vmin, 22px);
+  border: none; border-radius: 1.5vmin; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.btn-reveal { background: #1976d2; color: #fff; flex: 1; min-height: 10vmin; }
+.btn-reveal:hover { background: #1565c0; }
+.btn-nav { background: transparent; color: #1976d2; padding: 2vmin 3vmin; }
+.btn-nav:disabled { color: #bbb; }
+.nav { margin-top: auto; display: flex; align-items: center; gap: 1vmin; padding-top: 3vmin; }
+.counter { font-size: clamp(11px, 3vmin, 16px); color: #999; margin-left: auto; }
 </style>
 </head>
 <body>
 
-<div class="slide active" data-slide="0">
-  <h2>Question 1 / 10</h2>
+<div class="slide active">
+  <h2>Q1 / 10</h2>
   <div class="question">I love this apartment. It is very cheap. <span class="blank" data-answer="Besides that">____</span>, it is near my office.</div>
-  <button class="btn btn-primary" onclick="reveal(0)">Reveal Answer</button>
+  <div class="buttons">
+    <button class="btn btn-reveal" onclick="reveal(0)">Reveal Answer</button>
+  </div>
   <div class="nav">
     <button class="btn btn-nav" disabled>← Prev</button>
     <button class="btn btn-nav" onclick="go(1)">Next →</button>
-    <span class="counter">1 of 10</span>
+    <span class="counter">1 / 10</span>
   </div>
 </div>
 
-<div class="slide" data-slide="1">
-  <h2>Question 2 / 10</h2>
+<div class="slide">
+  <h2>Q2 / 10</h2>
   <div class="question">Cooking at home is great. <span class="blank" data-answer="Firstly">____</span>, it saves money. <span class="blank" data-answer="Secondly">____</span>, it is healthier.</div>
-  <button class="btn btn-primary" onclick="reveal(1)">Reveal Answer</button>
+  <div class="buttons">
+    <button class="btn btn-reveal" onclick="reveal(1)">Reveal Answer</button>
+  </div>
   <div class="nav">
     <button class="btn btn-nav" onclick="go(0)">← Prev</button>
     <button class="btn btn-nav" onclick="go(2)">Next →</button>
-    <span class="counter">2 of 10</span>
+    <span class="counter">2 / 10</span>
   </div>
 </div>
 
-<div class="slide" data-slide="2">
-  <h2>Question 3 / 10</h2>
+<div class="slide">
+  <h2>Q3 / 10</h2>
   <div class="question">To make a salad, <span class="blank" data-answer="Firstly">____</span> wash the vegetables. <span class="blank" data-answer="Secondly">____</span>, chop them up. <span class="blank" data-answer="Lastly">____</span>, add the dressing.</div>
-  <button class="btn btn-primary" onclick="reveal(2)">Reveal Answer</button>
+  <div class="buttons">
+    <button class="btn btn-reveal" onclick="reveal(2)">Reveal Answer</button>
+  </div>
   <div class="nav">
     <button class="btn btn-nav" onclick="go(1)">← Prev</button>
     <button class="btn btn-nav" onclick="go(3)">Next →</button>
-    <span class="counter">3 of 10</span>
+    <span class="counter">3 / 10</span>
   </div>
 </div>
 
-<div class="slide" data-slide="3">
-  <h2>Question 4 / 10</h2>
+<div class="slide">
+  <h2>Q4 / 10</h2>
   <div class="question">She speaks fluent English. <span class="blank" data-answer="In addition">____</span>, she is learning French.</div>
-  <button class="btn btn-primary" onclick="reveal(3)">Reveal Answer</button>
+  <div class="buttons">
+    <button class="btn btn-reveal" onclick="reveal(3)">Reveal Answer</button>
+  </div>
   <div class="nav">
     <button class="btn btn-nav" onclick="go(2)">← Prev</button>
     <button class="btn btn-nav" onclick="go(4)">Next →</button>
-    <span class="counter">4 of 10</span>
+    <span class="counter">4 / 10</span>
   </div>
 </div>
 
-<div class="slide" data-slide="4">
-  <h2>Question 5 / 10</h2>
+<div class="slide">
+  <h2>Q5 / 10</h2>
   <div class="question">Traveling by train is fun. <span class="blank" data-answer="Furthermore">____</span>, it is better for the environment than flying.</div>
-  <button class="btn btn-primary" onclick="reveal(4)">Reveal Answer</button>
+  <div class="buttons">
+    <button class="btn btn-reveal" onclick="reveal(4)">Reveal Answer</button>
+  </div>
   <div class="nav">
     <button class="btn btn-nav" onclick="go(3)">← Prev</button>
     <button class="btn btn-nav" onclick="go(5)">Next →</button>
-    <span class="counter">5 of 10</span>
+    <span class="counter">5 / 10</span>
   </div>
 </div>
 
-<div class="slide" data-slide="5">
-  <h2>Question 6 / 10</h2>
+<div class="slide">
+  <h2>Q6 / 10</h2>
   <div class="question">To stay fit, <span class="blank" data-answer="Firstly">____</span> you need to eat well. <span class="blank" data-answer="Secondly">____</span>, you must exercise. <span class="blank" data-answer="Lastly">____</span>, you need enough sleep.</div>
-  <button class="btn btn-primary" onclick="reveal(5)">Reveal Answer</button>
+  <div class="buttons">
+    <button class="btn btn-reveal" onclick="reveal(5)">Reveal Answer</button>
+  </div>
   <div class="nav">
     <button class="btn btn-nav" onclick="go(4)">← Prev</button>
     <button class="btn btn-nav" onclick="go(6)">Next →</button>
-    <span class="counter">6 of 10</span>
+    <span class="counter">6 / 10</span>
   </div>
 </div>
 
-<div class="slide" data-slide="6">
-  <h2>Question 7 / 10</h2>
+<div class="slide">
+  <h2>Q7 / 10</h2>
   <div class="question">The hotel was very dirty. <span class="blank" data-answer="Furthermore">____</span>, the staff were quite rude.</div>
-  <button class="btn btn-primary" onclick="reveal(6)">Reveal Answer</button>
+  <div class="buttons">
+    <button class="btn btn-reveal" onclick="reveal(6)">Reveal Answer</button>
+  </div>
   <div class="nav">
     <button class="btn btn-nav" onclick="go(5)">← Prev</button>
     <button class="btn btn-nav" onclick="go(7)">Next →</button>
-    <span class="counter">7 of 10</span>
+    <span class="counter">7 / 10</span>
   </div>
 </div>
 
-<div class="slide" data-slide="7">
-  <h2>Question 8 / 10</h2>
+<div class="slide">
+  <h2>Q8 / 10</h2>
   <div class="question">I don't want to go to the party. I am too tired. <span class="blank" data-answer="Besides that">____</span>, I have an exam tomorrow.</div>
-  <button class="btn btn-primary" onclick="reveal(7)">Reveal Answer</button>
+  <div class="buttons">
+    <button class="btn btn-reveal" onclick="reveal(7)">Reveal Answer</button>
+  </div>
   <div class="nav">
     <button class="btn btn-nav" onclick="go(6)">← Prev</button>
     <button class="btn btn-nav" onclick="go(8)">Next →</button>
-    <span class="counter">8 of 10</span>
+    <span class="counter">8 / 10</span>
   </div>
 </div>
 
-<div class="slide" data-slide="8">
-  <h2>Question 9 / 10</h2>
+<div class="slide">
+  <h2>Q9 / 10</h2>
   <div class="question">Learning a new language takes time. <span class="blank" data-answer="In addition">____</span>, it requires a lot of practice.</div>
-  <button class="btn btn-primary" onclick="reveal(8)">Reveal Answer</button>
+  <div class="buttons">
+    <button class="btn btn-reveal" onclick="reveal(8)">Reveal Answer</button>
+  </div>
   <div class="nav">
     <button class="btn btn-nav" onclick="go(7)">← Prev</button>
     <button class="btn btn-nav" onclick="go(9)">Next →</button>
-    <span class="counter">9 of 10</span>
+    <span class="counter">9 / 10</span>
   </div>
 </div>
 
-<div class="slide" data-slide="9">
-  <h2>Question 10 / 10</h2>
+<div class="slide">
+  <h2>Q10 / 10</h2>
   <div class="question">He bought a new laptop. <span class="blank" data-answer="In addition">____</span>, he got a free mouse and keyboard.</div>
-  <button class="btn btn-primary" onclick="reveal(9)">Reveal Answer</button>
+  <div class="buttons">
+    <button class="btn btn-reveal" onclick="reveal(9)">Reveal Answer</button>
+  </div>
   <div class="nav">
     <button class="btn btn-nav" onclick="go(8)">← Prev</button>
     <button class="btn btn-nav" disabled>Next →</button>
-    <span class="counter">10 of 10</span>
+    <span class="counter">10 / 10</span>
   </div>
 </div>
 
 <script>
-let current = 0;
 const slides = document.querySelectorAll('.slide');
+let current = 0;
 
 function go(n) {
   slides[current].classList.remove('active');
@@ -145,7 +191,7 @@ function go(n) {
 }
 
 function reveal(n) {
-  document.querySelectorAll(`.slide[data-slide="${n}"] .blank`).forEach(el => {
+  slides[n].querySelectorAll('.blank').forEach(el => {
     el.textContent = el.dataset.answer;
     el.classList.add('revealed');
   });
